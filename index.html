@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peringatan Darurat: Wella Ngambek</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff1f2;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .box {
+      background: #ffffff;
+      border: 2px solid #fda4af;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.12);
+    }
+    .emoji {
+      font-size: 52px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 10px;
+      color: #e11d48;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      min-height: 44px;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #maafin {
+      background-color: #10b981;
+      color: #fff;
+    }
+    #masihMarah {
+      background-color: #e5e7eb;
+      color: #374151;
+    }
+    .hasil {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #059669;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="ikon" class="emoji">😾</div>
+    <h1>Wella, Jangan Marah Dong!</h1>
+    <p id="pesan">Mode ngambek terdeteksi. Kalau Wella marah, dunia terasa kurang seru. Maafin ya?</p>
+    <div class="btn-group">
+      <button id="maafin" onclick="dimaafin()">Oke, Dimaafin</button>
+      <button id="masihMarah" onmouseover="lari()" onclick="lari()">Masih Marah</button>
+    </div>
+    <div id="hasil" class="hasil"></div>
+  </div>
+
+  <script>
+    function lari() {
+      const btn = document.getElementById("masihMarah");
+      const x = Math.floor(Math.random() * 140) - 70;
+      const y = Math.floor(Math.random() * 80) - 40;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById("pesan").textContent = "Eits, tombolnya kabur! Klik yang hijau aja ya.";
+    }
+
+    function dimaafin() {
+      document.getElementById("ikon").textContent = "🥳";
+      document.getElementById("pesan").textContent = "Yey! Sistem kembali normal, Wella sudah nggak marah lagi.";
+      document.getElementById("hasil").textContent = "Makasih Wella! 🍕🧋";
+      document.getElementById("masihMarah").style.display = "none";
+    }
+  </script>
+</body>
+</html>
